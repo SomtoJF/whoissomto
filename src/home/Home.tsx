@@ -96,10 +96,12 @@ export default function Home() {
                     >
                       {project.name}
                     </Link>
-                    <GithubFilled
-                      className="mr-1.5 w-4 h-4 text-gray-300"
-                      shape="square"
-                    />
+                    <Link href={project.githubLink} target="_blank">
+                      <GithubFilled
+                        className="mr-1.5 w-4 h-4 text-gray-300"
+                        shape="square"
+                      />
+                    </Link>
                   </div>
                   <span className="text-gray-500 text-sm">
                     {project.shortDescription || project.description}
