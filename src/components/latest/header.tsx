@@ -2,7 +2,6 @@ import Image from "next/image";
 import websiteImage from "../../../public/website_image.jpeg";
 import Link from "next/link";
 import {
-  LinkedinFilled,
   GithubFilled,
   BookFilled,
   MailFilled,
@@ -31,9 +30,13 @@ export default function Header({ isBlog }: { isBlog?: boolean }) {
           mail
         </Link>
 
-        {/* <Link href="/notes" className="underline text-sm">
+        <Link
+          href="https://flowcv.com/resume/8vnsc1up2gaf"
+          target="_blank"
+          className="underline text-sm"
+        >
           resume
-        </Link> */}
+        </Link>
 
         {!isBlog && (
           <Link href="/blog" className="underline text-sm">
@@ -41,15 +44,6 @@ export default function Header({ isBlog }: { isBlog?: boolean }) {
             blog
           </Link>
         )}
-
-        <Link
-          href="https://www.linkedin.com/in/somtochukwu-francis-b8a236239"
-          target="_blank"
-          className="underline text-sm"
-        >
-          <LinkedinFilled className="mr-1.5 w-3 h-3 mt-auto" />
-          linkedin
-        </Link>
 
         <Link
           href="https://github.com/somtojf"

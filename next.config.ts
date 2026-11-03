@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
     images: {
-        domains: ["pbs.twimg.com", "www.google.com"],
+        remotePatterns: [
+            { protocol: "https", hostname: "pbs.twimg.com" },
+            { protocol: "https", hostname: "www.google.com" },
+        ],
     },
 };
 

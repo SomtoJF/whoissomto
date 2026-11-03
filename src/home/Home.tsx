@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GitHubCalendar } from "react-github-calendar";
 import myProjects from "@/data/Projects";
-import { GithubFilled } from "@ant-design/icons";
+import { GithubFilled, LinkedinFilled } from "@ant-design/icons";
 import myExperience from "@/data/Experience";
 import Header from "@/components/latest/header";
 import Footer from "@/components/latest/footer";
@@ -20,7 +20,16 @@ export default function Home() {
         <Header />
         <div className="mt-4 ">
           <div className="w-full flex justify-between font-regular items-center">
-            <h1 className="font-bold text-2xl">I'm Somtochukwu Francis </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="font-bold text-2xl">I'm Somtochukwu Francis</h1>
+              <Link
+                href="https://www.linkedin.com/in/somtochukwu-francis-b8a236239"
+                target="_blank"
+                aria-label="LinkedIn"
+              >
+                <LinkedinFilled className="h-5 w-5 text-gray-500" />
+              </Link>
+            </div>
           </div>
           <div className="w-full flex flex-col gap-2 text-gray-600 text-sm">
             <p>

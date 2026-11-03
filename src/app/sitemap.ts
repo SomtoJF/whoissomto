@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
 import { getNotes } from "@/lib/notes/github";
+import type { NoteMeta } from "@/lib/notes/types";
 import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const notes = await getNotes();
+  let notes: NoteMeta[] = [];
+
+  try {
+    notes = await getNotes();
+  } catch {
+    // Keep builds resilient when GitHub is temporarily unavailable.
+  }
 
   return [
     { url: `${SITE_URL}/` },
