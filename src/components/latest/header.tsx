@@ -5,6 +5,7 @@ import {
   GithubFilled,
   BookFilled,
   MailFilled,
+  FileTextFilled,
 } from "@ant-design/icons";
 
 export default function Header({ isBlog }: { isBlog?: boolean }) {
@@ -35,6 +36,7 @@ export default function Header({ isBlog }: { isBlog?: boolean }) {
           target="_blank"
           className="underline text-sm"
         >
+          <FileTextFilled className="mr-1.5 w-3 h-3 mt-auto" />
           resume
         </Link>
 

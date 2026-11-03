@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GitHubCalendar } from "react-github-calendar";
 import myProjects from "@/data/Projects";
-import { GithubFilled, LinkedinFilled } from "@ant-design/icons";
+import { GithubFilled, LinkedinFilled, LinkOutlined } from "@ant-design/icons";
 import myExperience from "@/data/Experience";
 import Header from "@/components/latest/header";
 import Footer from "@/components/latest/footer";
@@ -34,10 +34,10 @@ export default function Home() {
           <div className="w-full flex flex-col gap-2 text-gray-600 text-sm">
             <p>
               {" "}
-              A Software Engineer with nearly three years of experience in the
-              fintech, automotive, and salestech industries. Developed software
-              supporting over 40,000 users, including platforms used by
-              employees at Fortune 50 companies.
+              A Software Engineer with experience in the fintech, automotive,
+              and salestech industries. Developed software supporting over
+              40,000 users, including platforms used by employees at Fortune 50
+              companies.
             </p>
             <p>
               {" "}
@@ -95,9 +95,18 @@ export default function Home() {
           <h1 className=" text-xl font-bold font-regular">Projects</h1>
           <ul className="mb-6">
             {myProjects.slice(0, 3).map((project) => (
-              <li key={project.name} className="mb-2">
-                <div className="w-full">
+              <li key={project.name} className="mb-3">
+                <div className="w-full flex flex-col gap-1.5">
                   <div className="inline-flex items-center">
+                    {project.liveLink && (
+                      <Image
+                        src={getLogo(project.liveLink || project.githubLink)}
+                        alt={project.name}
+                        width={64}
+                        height={64}
+                        className="inline-block w-5 h-5 rounded-sm mr-2"
+                      />
+                    )}
                     <Link
                       href={project.liveLink || project.githubLink}
                       target="_blank"
@@ -105,16 +114,18 @@ export default function Home() {
                     >
                       {project.name}
                     </Link>
-                    <Link href={project.githubLink} target="_blank">
-                      <GithubFilled
-                        className="mr-1.5 w-4 h-4 text-gray-300"
-                        shape="square"
-                      />
+                    <Link
+                      href={project.githubLink}
+                      target="_blank"
+                      className="italic text-xs font-light"
+                    >
+                      github
+                      <LinkOutlined className="ml-1 w-3 h-3" />
                     </Link>
                   </div>
-                  <span className="text-gray-500 text-sm">
+                  <p className="text-gray-500 text-sm">
                     {project.shortDescription || project.description}
-                  </span>
+                  </p>
                 </div>
                 {/* <SocialPreview
                   provider="twitter"
