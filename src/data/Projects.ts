@@ -29,6 +29,14 @@ const myProjects: Project[] = [
 		],
 	},
 	{
+		name: "Scholic",
+		description:
+			"Social annotation for webpages and PDFs. I built the chat, which runs follow-up searches and cites passages without embeddings or a vector database.",
+		liveLink: "https://scholic.com",
+		githubLink: "https://github.com/SomtoJF/scholic-extension",
+		technologies: ["TypeScript", "Chrome Extension", "Go", "PostgreSQL"],
+	},
+	{
 		name: "KV-Store",
 		description:
 			"An append-only key-value store with in-memory indexes, persistence, concurrency control, segmentation, compaction, and index rebuilding.",
