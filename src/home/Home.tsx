@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GitHubCalendar } from "react-github-calendar";
 import myProjects from "@/data/Projects";
-import { LinkedinFilled, LinkOutlined } from "@ant-design/icons";
+import { GithubFilled, LinkedinFilled } from "@ant-design/icons";
 import myExperience from "@/data/Experience";
 import Header from "@/components/latest/header";
 import Footer from "@/components/latest/footer";
@@ -96,37 +96,38 @@ export default function Home() {
           <ul className="mb-6">
             {myProjects.slice(0, 3).map((project) => (
               <li key={project.name} className="mb-3">
-                <div className="w-full flex flex-col gap-1.5">
-                  <div className="inline-flex items-center">
+                <p className="text-base leading-7 text-gray-500">
+                  <span className="whitespace-nowrap">
                     {project.liveLink && (
                       <Image
-                        src={getLogo(project.liveLink || project.githubLink)}
-                        alt={project.name}
+                        src={getLogo(project.liveLink)}
+                        alt=""
                         width={64}
                         height={64}
-                        className="inline-block w-5 h-5 rounded-sm mr-2"
+                        className="mr-2 inline-block h-5 w-5 rounded-sm align-middle"
                       />
                     )}
                     <Link
                       href={project.liveLink || project.githubLink}
                       target="_blank"
-                      className="border-b-2 mr-2"
+                      className="text-base text-black underline decoration-2 underline-offset-4"
                     >
                       {project.name}
                     </Link>
-                    <Link
-                      href={project.githubLink}
-                      target="_blank"
-                      className="italic text-xs font-light"
-                    >
-                      github
-                      <LinkOutlined className="ml-1 w-3 h-3" />
-                    </Link>
-                  </div>
-                  <p className="text-gray-500 text-sm">
-                    {project.shortDescription || project.description}
-                  </p>
-                </div>
+                    <span className="ml-2 text-gray-400" aria-hidden="true">
+                      —
+                    </span>
+                  </span>{" "}
+                  {project.shortDescription || project.description}{" "}
+                  <Link
+                    href={project.githubLink}
+                    target="_blank"
+                    aria-label={`View ${project.name} on GitHub`}
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-sm align-middle text-gray-600 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  >
+                    <GithubFilled aria-hidden="true" />
+                  </Link>
+                </p>
                 {/* <SocialPreview
                   provider="twitter"
                   variant="compact"
