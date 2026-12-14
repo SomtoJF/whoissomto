@@ -20,15 +20,22 @@ function Logo({ name, src, size = 16 }: { name: string; src?: string; size?: num
   );
 }
 
-function Company({ job }: { job: Experience }) {
+function Company({ job, showLogo = true }: { job: Experience; showLogo?: boolean }) {
   const label = (
     <>
-      <Logo src={job.iconPath} name={job.company} />
+      {showLogo && <Logo src={job.iconPath} name={job.company} />}
       {job.company}
     </>
   );
   return job.site ? (
-    <a className="inline-brand" href={job.site} target="_blank" rel="noopener noreferrer">{label}</a>
+    <a
+      className="inline-brand underline decoration-transparent underline-offset-4"
+      href={job.site}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {label}
+    </a>
   ) : (
     <span className="inline-brand">{label}</span>
   );
@@ -86,7 +93,9 @@ function Job({ job }: { job: Experience }) {
         <summary>
           <Logo name={job.company} src={job.iconPath} size={24} />
           <span className="job-label">
-            <strong>{job.company}</strong>
+            <strong>
+              <Company job={job} showLogo={false} />
+            </strong>
             <span>{job.position}</span>
           </span>
           <span className="meta">{startYear === endYear ? startYear : `${startYear} – ${endYear}`}</span>
