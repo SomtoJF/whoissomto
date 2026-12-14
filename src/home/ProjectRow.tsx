@@ -1,38 +1,51 @@
 import { GithubFilled } from "@ant-design/icons";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Project } from "@/Types/Projects";
 
-function ActionIcon({ website, icon }: { website: boolean; icon?: string }) {
+type ProjectLinkProps = {
+  href: string;
+  name: string;
+  label: "Live" | "GitHub";
+  children: ReactNode;
+};
+
+function ProjectLink({ href, name, label, children }: ProjectLinkProps) {
   return (
-    <span className="project-action" aria-hidden="true">
-      <span className="disc grid size-8 place-items-center overflow-hidden rounded-full border border-border bg-surface text-[19px] text-primary ring-2 ring-background motion-safe:transition motion-safe:duration-180">
-        {website && icon ? (
-          <Image src={icon} alt="" unoptimized width={22} height={22} />
-        ) : website ? "↗" : <GithubFilled />}
-      </span>
-      <span className="tip">{website ? "Visit website" : "View source"}</span>
-    </span>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} — ${label}`}
+      className="inline-flex min-h-6 items-center gap-1.5 text-[13px] font-medium text-secondary hover:text-link focus-visible:text-link pointer-coarse:min-h-8"
+    >
+      {children}
+      {label}
+    </a>
   );
 }
 
 export default function ProjectRow({ project }: { project: Project }) {
   const { name, githubLink, liveLink, iconPath } = project;
-  const website = liveLink && liveLink !== githubLink ? liveLink : undefined;
+
   return (
-    <li className="project">
-      <div className="project-copy">
-        <a className="project-title" href={website || githubLink} target="_blank" rel="noopener noreferrer">
-          <ActionIcon website={Boolean(website)} icon={iconPath} />
-          {name}
-          <span className="sr-only">{website ? " — Visit website" : " — View source"}</span>
-        </a>
-        {website && (
-          <a className="source" href={githubLink} aria-label={`${name} — View source`} target="_blank" rel="noopener noreferrer">
-            <ActionIcon website={false} />
-          </a>
+    <li className="project text-[15px]/[23px] wrap-anywhere">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <h3>{name}</h3>
+        {liveLink && liveLink !== githubLink && (
+          <ProjectLink href={liveLink} name={name} label="Live">
+            {iconPath ? (
+              <Image src={iconPath} alt="" width={16} height={16} unoptimized className="rounded-[22%]" />
+            ) : (
+              <span aria-hidden="true">↗</span>
+            )}
+          </ProjectLink>
         )}
-        <p>{project.shortDescription || project.description}</p>
+        <ProjectLink href={githubLink} name={name} label="GitHub">
+          <GithubFilled aria-hidden="true" className="text-[15px]" />
+        </ProjectLink>
       </div>
+      <p className="mt-0.5">{project.shortDescription || project.description}</p>
     </li>
   );
 }

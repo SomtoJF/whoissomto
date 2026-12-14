@@ -22,7 +22,7 @@
 .page :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .page ::selection { background: var(--color-selection); color: var(--color-link); }
 
-.intro a, .article .note-link, .site-nav a, .project-title, .post-link h3 {
+.intro a, .article .note-link, .site-nav a, .project a, .post-link h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
