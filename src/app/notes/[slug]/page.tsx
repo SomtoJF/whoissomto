@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import MarkdownRenderer from "@/components/notes/MarkdownRenderer";
 import { formatNoteDate } from "@/lib/notes/format";
 import { getNoteOrNull, getNotes, resolveNoteAssets } from "@/lib/notes/github";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -34,9 +34,11 @@ export async function generateMetadata({
       description,
       url,
       type: "article",
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary",
+      images: [SOCIAL_IMAGE],
       title: `${title}`,
       description,
     },

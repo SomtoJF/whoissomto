@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navigation from "@/components/latest/header";
 import experience from "@/data/Experience";
 import projects from "@/data/Projects";
+import { githubAvatar } from "@/lib/site";
 import type { Experience } from "@/Types/Experience";
 import Contributions from "./Contributions";
 import ProjectRow from "./ProjectRow";
@@ -38,7 +39,7 @@ function Introduction() {
   return (
     <header>
       <Image
-        src="https://github.com/somtojf.png?size=256"
+        src={githubAvatar(256)}
         alt=""
         width={32}
         height={32}

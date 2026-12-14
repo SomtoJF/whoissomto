@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { SITE_URL } from "@/lib/site";
+import { githubAvatar, SITE_URL, SOCIAL_IMAGE } from "@/lib/site";
 import "@/index.css";
 import "@/site.css";
-import previewImage from "../../public/footer_image.jpeg";
 
 const dmSans = localFont({
   src: "../assets/dm-sans/dmsans.woff2",
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
   },
   description: "an introduction",
   icons: {
-    icon: "/icon.png",
+    icon: githubAvatar(64),
   },
   openGraph: {
     title: "Somtochukwu Francis",
@@ -36,15 +35,15 @@ export const metadata: Metadata = {
     url: SITE_URL,
     type: "website",
     siteName: "Somto",
-    images: [{ url: previewImage.src }],
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Somtochukwu Francis",
     description: "an introduction",
     site: "@somtochukwu.com",
     creator: "@somtochukwu",
-    images: [{ url: previewImage.src }],
+    images: [SOCIAL_IMAGE],
   },
 };
 

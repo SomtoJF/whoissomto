@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import NoteCard from "@/components/latest/notecard";
 import NotesStatus from "@/components/notes/NotesStatus";
 import { getNotes } from "@/lib/notes/github";
+import { SOCIAL_IMAGE } from "@/lib/site";
 import type { NoteMeta } from "@/lib/notes/types";
 import Navigation from "@/components/latest/header";
 import "./blog.css";
-import previewImage from "../../../public/footer_image.jpeg";
 
 export const revalidate = 60;
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Somtochukwu's Notes",
     description: "Trying to keep track of my thoughts and learnings.",
     type: "website",
-    images: [{ url: previewImage.src }],
+    images: [SOCIAL_IMAGE],
   },
 };
 

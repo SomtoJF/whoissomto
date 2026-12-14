@@ -3,6 +3,7 @@ import Link from "next/link";
 import NoteCard from "@/components/notes/NoteCard";
 import NotesStatus from "@/components/notes/NotesStatus";
 import { getNotes } from "@/lib/notes/github";
+import { SOCIAL_IMAGE } from "@/lib/site";
 import type { NoteMeta } from "@/lib/notes/types";
 
 export const revalidate = 60;
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 		title: "Notes — Somto",
 		description: "Trying to keep track of my thoughts and learnings.",
 		type: "website",
+		images: [SOCIAL_IMAGE],
 	},
 };
 
