@@ -37,16 +37,19 @@
 @layer base {
 	html[data-theme="dark"] {
 		color-scheme: dark;
-		--color-background: #1c1c1b;
-		--color-surface: #252523;
-		--color-primary: #ecebe6;
-		--color-body: #b9b8b2;
-		--color-secondary: #94938d;
-		--color-link: #f2f1ec;
-		--color-border: #363633;
+		--color-background: #191918;
+		--color-surface: #232321;
+		--color-primary: #ebeae5;
+		--color-body: #b8b7b1;
+		--color-secondary: #92918b;
+		--color-link: #f1f0eb;
+		--color-border: #353532;
 		--color-accent: #d6ae76;
 		--color-selection: #554b38;
 		--color-underline: #65635d;
+		--grain-opacity: 0.06;
+		--grain-size: 180px;
+		--ambient-opacity: 0.09;
 	}
 
 	html[data-theme="light"] {
@@ -56,6 +59,23 @@
 	html,
 	body {
 		@apply bg-background text-body;
+	}
+
+	body {
+		@variant dark {
+			/* Keep the fixed grain between the document lighting and the content. */
+			@apply isolate bg-no-repeat;
+			background-image: radial-gradient(
+				ellipse min(850px, 125vw) 600px at top,
+				rgb(125 100 68 / var(--ambient-opacity)),
+				transparent 75%
+			);
+
+			&::before {
+				@apply pointer-events-none fixed inset-0 -z-10 bg-[url('/grain.svg')] bg-size-(--grain-size) opacity-(--grain-opacity);
+				content: "";
+			}
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
