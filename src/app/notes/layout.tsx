@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import Footer from "@/components/spa/Footer";
+import Footer from "@/components/latest/footer";
 
 export default function NotesLayout({ children }: { children: ReactNode }) {
 	return (
@@ -17,7 +17,9 @@ export default function NotesLayout({ children }: { children: ReactNode }) {
 				</Link>
 			</header>
 			{children}
-			<Footer />
+			<div className="mx-auto max-w-screen-xl px-[5%] pb-8">
+				<Footer />
+			</div>
 		</div>
 	);
 }

@@ -16,7 +16,6 @@
 	--color-orange: #ff725e;
 	--color-red: #982925;
 	--color-grey: #d5d5d7;
-	--color-spa-black: #050505;
 	--color-charcoal: #36454f;
 
 	--font-header: "Roboto", sans-serif;
@@ -64,7 +63,7 @@
 		height: 2px;
 		bottom: 0;
 		left: 0;
-		background-color: var(--color-spa-black);
+		background-color: #050505;
 		transform-origin: bottom right;
 		transition: transform 0.25s ease-out;
 	}
@@ -72,10 +71,6 @@
 	.link-underline:hover::after {
 		transform: scaleX(1);
 		transform-origin: bottom left;
-	}
-
-	.link-underline-white::after {
-		background-color: white;
 	}
 
 	.note-prose {
