@@ -94,16 +94,17 @@ export default function Home() {
         <div className="space-y-2">
           <h1 className=" text-xl font-bold font-regular">Projects</h1>
           <ul className="mb-6">
-            {myProjects.slice(0, 4).map((project) => (
+            {myProjects.slice(0, 5).map((project) => (
               <li key={project.name} className="mb-3">
                 <p className="text-base leading-7 text-gray-500">
                   <span className="whitespace-nowrap">
                     {project.liveLink && (
                       <Image
-                        src={getLogo(project.liveLink)}
+                        src={project.iconPath ?? getLogo(project.liveLink)}
                         alt=""
                         width={64}
                         height={64}
+                        unoptimized={Boolean(project.iconPath)}
                         className="mr-2 inline-block h-5 w-5 rounded-sm align-middle"
                       />
                     )}

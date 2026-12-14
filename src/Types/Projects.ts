@@ -6,6 +6,7 @@ interface Project {
 	shortDescription?: string;
 	githubLink: string;
 	liveLink?: string;
+	iconPath?: string;
 }
 
 export type { Project };

@@ -29,6 +29,13 @@ const myProjects: Project[] = [
 		],
 	},
 	{
+		name: "KV-Store",
+		description:
+			"An append-only key-value store with in-memory indexes, persistence, concurrency control, segmentation, compaction, and index rebuilding.",
+		githubLink: "https://github.com/SomtoJF/lsm-tree",
+		technologies: ["Go", "Makefile"],
+	},
+	{
 		name: "Scholic",
 		description:
 			"Social annotation for webpages and PDFs. I built the chat, which runs follow-up searches and cites passages without embeddings or a vector database.",
@@ -37,11 +44,13 @@ const myProjects: Project[] = [
 		technologies: ["TypeScript", "Chrome Extension", "Go", "PostgreSQL"],
 	},
 	{
-		name: "KV-Store",
+		name: "FlightGIS",
 		description:
-			"An append-only key-value store with in-memory indexes, persistence, concurrency control, segmentation, compaction, and index rebuilding.",
-		githubLink: "https://github.com/SomtoJF/lsm-tree",
-		technologies: ["Go", "Makefile"],
+			"AI-assisted drone flight planning with airspace checks, terrain profiles, and wind-adjusted ETAs.",
+		liveLink: "https://flight.somtochukwu.com",
+		githubLink: "https://github.com/SomtoJF/flightGIS",
+		iconPath: "/flightgis.ico",
+		technologies: ["Go", "TypeScript", "Next.js", "PostGIS", "Mapbox GL"],
 	},
 	{
 		name: "Academia",
