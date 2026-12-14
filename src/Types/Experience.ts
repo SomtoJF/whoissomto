@@ -10,6 +10,7 @@ interface Experience {
 	};
 	achievements: string[];
 	site?: string;
+	iconPath?: string;
 }
 
 export type { Experience };

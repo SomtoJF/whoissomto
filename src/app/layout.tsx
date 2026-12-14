@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import LenisProvider from "@/components/LenisProvider";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/site";
 import "@/index.css";
+import "@/site.css";
 import previewImage from "../../public/footer_image.jpeg";
+
+const dmSans = localFont({
+  src: "../assets/dm-sans/dmsans.woff2",
+  weight: "100 900",
+  variable: "--dm-sans",
+});
+
+const restoreTheme = `
+  try {
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.dataset.theme = "light";
+    }
+  } catch {}
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,10 +50,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <LenisProvider>{children}</LenisProvider>
-      </body>
+    <html lang="en" className={dmSans.variable} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script id="restore-theme" dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

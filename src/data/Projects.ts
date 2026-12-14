@@ -3,6 +3,7 @@ import { Project } from "../Types/Projects";
 const myProjects: Project[] = [
 	{
 		name: "Iris",
+		iconPath: "/icons/iris.png",
 		description:
 			"I hate job applications, so I automated them. Iris lets you one-click apply or paste a job link you found online, then handles the rest across a Go API, TypeScript client, and Chrome extension.",
 		linkDescription: "Find your next role at hyperspeed. Iris Apply automates job applications so you can focus on what matters.",
@@ -13,6 +14,7 @@ const myProjects: Project[] = [
 	},
 	{
 		name: "Ferno",
+		iconPath: "/icons/ferno.svg",
 		description:
 			"Ferno tracks user behavior, flags abnormalities, recommends actions, and executes them through connected integrations.",
 		liveLink: "https://useferno.com",
@@ -37,6 +39,7 @@ const myProjects: Project[] = [
 	},
 	{
 		name: "Scholic",
+		iconPath: "/icons/scholic.svg",
 		description:
 			"Social annotation for webpages and PDFs. I built the chat, which runs follow-up searches and cites passages without embeddings or a vector database.",
 		liveLink: "https://scholic.com",

@@ -3,6 +3,7 @@ import { Experience } from "../Types/Experience";
 const myExperience: Experience[] = [
 	{
 		company: "Volvo Cars",
+		iconPath: "/icons/volvo.png",
 		location: "Gothenburg, Sweden",
 		period: { start: "March 2023", end: "June 2023" },
 		description:
@@ -47,6 +48,7 @@ const myExperience: Experience[] = [
 	},
 	{
 		company: "Sales Copilots",
+		iconPath: "/icons/sales.svg",
 		location: "Remote, US",
 		period: { start: "October 2024", end: "August 2026" },
 		description:

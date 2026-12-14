@@ -1,0 +1,50 @@
+.page {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: -.012em;
+  width: min(600px, 100% - 44px);
+  margin-inline: auto;
+  padding-block: 72px;
+}
+
+.page > section { margin-top: 60px; }
+.page h1, .page h2, .page h3, .page h4 {
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.page h1 { font-size: 21px; line-height: 28px; }
+.page h2 { font-size: 16px; line-height: 24px; margin-bottom: 20px; }
+.page .meta, .page time { color: var(--color-secondary); font-size: 13px; line-height: 20px; }
+.page button { cursor: pointer; }
+.page :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.page ::selection { background: var(--color-selection); color: var(--color-link); }
+
+.intro a, .article .note-link, .site-nav a, .project-title, .post-link h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+}
+
+.intro a, .article .note-link {
+  color: var(--color-link);
+  text-decoration-color: var(--color-underline);
+}
+
+.page a:hover, .post-link:hover h3 { text-decoration-color: var(--color-accent); }
+
+@media (max-width: 640px) {
+  .page { padding-block: 36px 56px; }
+  .page > section { margin-top: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::after, .page *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .page details::details-content { transition: none !important; }
+}

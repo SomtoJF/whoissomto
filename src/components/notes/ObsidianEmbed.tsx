@@ -62,7 +62,6 @@ function ImageEmbed({
 
 	return (
 		// GitHub raw URLs vary in size; keep native img to avoid next/image config.
-		// eslint-disable-next-line @next/next/no-img-element
 		<img src={src} alt={alt || target} className="my-6 max-w-full rounded-md" />
 	);
 }

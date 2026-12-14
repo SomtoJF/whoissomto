@@ -1,0 +1,95 @@
+@reference "../../index.css";
+
+.blog .site-nav, .article .site-nav { margin-bottom: 56px; }
+.blog .text-charcoal { color: var(--color-body); }
+.post-link { display: block; overflow-wrap: anywhere; }
+.post-link h3 { font-size: 16px; font-weight: 550; letter-spacing: -.015em; }
+.post-link p { margin-top: 4px; font-size: 15px; line-height: 23px; }
+
+.article {
+  max-width: 640px;
+  width: calc(100% - 44px);
+  overflow-wrap: anywhere;
+}
+
+.article header { margin-bottom: 40px; }
+.article header h1 { font-size: clamp(24px, 4vw, 28px); line-height: 1.25; }
+.article .note-prose {
+  font: 400 17px/29px var(--font-body);
+  color: var(--color-body);
+  --color-grey: var(--color-border);
+  --color-charcoal: var(--color-body);
+  --color-white: var(--color-surface);
+  --color-orange: var(--color-accent);
+  @variant dark { --color-red: #e09c88; }
+  --font-header: var(--font-body);
+}
+
+.article .note-prose :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+  font-size: 18px;
+  margin: 36px 0 20px;
+  scroll-margin-top: 32px;
+}
+.article .note-prose :is(h1, h2) { font-size: 21px; }
+.article strong, .article th { color: var(--color-primary); font-weight: 600; }
+.article .note-prose ul { list-style: disc; }
+.article .note-prose ol { list-style: decimal; }
+.article .note-prose li::marker { color: var(--color-secondary); }
+.article .note-prose table { display: block; overflow-x: auto; }
+.article .note-prose img { margin-block: 24px; border-radius: 8px; }
+.article .note-prose aside { font-weight: 400; }
+.article .note-prose blockquote { border-color: var(--color-accent); }
+.article .note-prose :not(pre) > code { @apply bg-surface text-[#794918] dark:text-[#ecd5b3]; }
+.article .note-prose pre {
+  background: var(--color-surface);
+  padding: 18px 20px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+@media (min-width: 720px) {
+  .article .note-prose {
+    --bleed: min(96px, (100vw - 704px) / 2);
+  }
+  .article .note-prose > pre,
+  .article .note-prose > p:has(> img:only-child) {
+    margin-inline: calc(-1 * var(--bleed));
+  }
+  .article .note-prose > p > img:only-child { margin-inline: auto; }
+}
+
+.article pre code, .article pre code.hljs {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: var(--color-primary);
+  overflow: visible;
+}
+.article .hljs :is(.hljs-subst, .hljs-emphasis, .hljs-strong) {
+  @apply text-primary;
+}
+.article .hljs :is(.hljs-comment, .hljs-quote, .hljs-code, .hljs-formula) {
+  @apply text-[#69675f] dark:text-[#a5a39b];
+}
+.article .hljs :is(.hljs-keyword, .hljs-selector-tag, .hljs-selector-pseudo, .hljs-doctag, .hljs-operator) {
+  @apply text-[#984021] dark:text-[#eca88b];
+}
+.article .hljs :is(.hljs-title, .hljs-section, .hljs-name, .hljs-bullet) {
+  @apply text-[#805012] dark:text-[#edc788];
+}
+.article .hljs :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+  @apply text-[#40622e] dark:text-[#c1d5ad];
+}
+.article .hljs :is(.hljs-number, .hljs-literal, .hljs-type, .hljs-attr, .hljs-built_in, .hljs-property, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id) {
+  @apply text-[#265c72] dark:text-[#aecdd8];
+}
+.article .hljs :is(.hljs-variable, .hljs-symbol, .hljs-meta, .hljs-attribute, .hljs-template-tag, .hljs-template-variable) {
+  @apply text-[#70447a] dark:text-[#dcc0e1];
+}
+.article .hljs :is(.hljs-deletion, .hljs-tag) {
+  @apply text-[#993733] dark:text-[#e8a59a];
+}
+.article .hljs :is(.hljs-addition, .hljs-deletion) {
+  @apply bg-transparent;
+}

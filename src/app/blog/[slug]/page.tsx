@@ -4,7 +4,8 @@ import MarkdownRenderer from "@/components/notes/MarkdownRenderer";
 import { formatNoteDate } from "@/lib/notes/format";
 import { getNoteOrNull, getNotes, resolveNoteAssets } from "@/lib/notes/github";
 import { SITE_URL } from "@/lib/site";
-import Link from "next/link";
+import Navigation from "@/components/latest/header";
+import "../blog.css";
 import previewImage from "../../../../public/footer_image.jpeg";
 
 export const revalidate = 60;
@@ -61,57 +62,19 @@ export default async function NotePage({ params }: NotePageProps) {
   ]);
 
   return (
-    <article className="w-full pb-24">
-      <div>
-        <div className="w-full flex font-regular items-center text-lg h-6">
-          <Link
-            href="/"
-            className="font-bold transition-all duration-100 hover:underline"
-          >
-            home
-          </Link>
-          /
-          <Link href="/blog" className="font-bold">
-            blog
-          </Link>
-          /<h4 className=" text-gray-500">{note.slug}</h4>
-        </div>
-      </div>
-
-      {note.date ? (
-        <time dateTime={note.date} className="mt-8 block text-sm text-charcoal">
-          {formatNoteDate(note.date)}
-        </time>
-      ) : (
-        <div className="mt-8" />
-      )}
-      <h1 className="mt-3 font-regular text-[clamp(36px,3vw,64px)] font-extralight leading-tight text-black">
-        {note.title}
-      </h1>
-      {note.description ? (
-        <p className="mt-4 text-lg font-light leading-relaxed text-charcoal">
-          {note.description}
-        </p>
-      ) : null}
-      {note.tags.length > 0 ? (
-        <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
-          {note.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full border border-grey px-3 py-1 text-xs uppercase tracking-wide text-charcoal"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <div className="mt-12">
-        <MarkdownRenderer
-          content={note.content}
-          notes={notes}
-          assets={assets}
-        />
-      </div>
-    </article>
+    <main className="page article">
+      <Navigation page="article" />
+      <article>
+        <header>
+          <h1>{note.title}</h1>
+          {note.description && <p className="mt-4">{note.description}</p>}
+          <div className="meta mt-4 flex flex-wrap gap-x-4 gap-y-1">
+            {note.date && <time dateTime={note.date}>{formatNoteDate(note.date)}</time>}
+            {note.tags.length > 0 && <span>{note.tags.join(" · ")}</span>}
+          </div>
+        </header>
+        <MarkdownRenderer content={note.content} notes={notes} assets={assets} />
+      </article>
+    </main>
   );
 }

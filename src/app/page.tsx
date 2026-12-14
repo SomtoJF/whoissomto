@@ -1,5 +1,1 @@
-import HomePageLoader from "@/home/HomePageLoader";
-
-export default function Page() {
-	return <HomePageLoader />;
-}
+export { default } from "@/home/Home";
